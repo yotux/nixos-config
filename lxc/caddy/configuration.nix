@@ -123,7 +123,7 @@
         }
 
         handle {
-          reverse_proxy http://10.10.40.60:8688
+          reverse_proxy http://10.10.40.60:8686
         }
 
         tls {
