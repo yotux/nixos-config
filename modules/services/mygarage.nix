@@ -54,6 +54,7 @@ in {
         dependsOn = [ "mygarage-postgres" ];
         ports = [ "8686:8686" ];
         volumes = [ "/var/lib/mygarage/data:/data" ];
+        environment = { SCHEDULER_ENABLED = "true"; };   # add this
         environmentFiles = [ config.sops.secrets."mygarage_env".path ];
         extraOptions = [ "--network=mygarage-net" ];
       };

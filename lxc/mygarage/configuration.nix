@@ -3,6 +3,7 @@
   imports = [
     ../../modules/services/mygarage.nix
     ../../modules/services/mygarage-rc.nix
+    ../../modules/services/mygarage-sync.nix
   ];
 
   systemd.network.networks."50-eth0" = {
@@ -30,4 +31,5 @@
     image = "ghcr.io/homelabforge/mygarage:3.11.3";
     autoStartApp = true;
   };
+  myModules.mygarageSync.enable = true;
 }
