@@ -40,6 +40,7 @@
 	  ./modules/brave.nix
 	  ./modules/bluetooth.nix
 	  ./modules/facebook-browser.nix
+	  ./modules/windows-vm.nix
 	  {
 	    home-manager.useGlobalPkgs = true;
       	    home-manager.useUserPackages = true;

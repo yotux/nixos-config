@@ -6,7 +6,7 @@
 
   home.packages = with pkgs; [
     sqlite
-    kmymoney
+#    kmymoney
     (pkgs.mumble.override { pipewireSupport = false; })
   ];
 

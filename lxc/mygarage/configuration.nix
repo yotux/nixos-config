@@ -22,8 +22,8 @@
   # myModules.mygarageTest.enable = true;        # new
   myModules.mygarageRc = {
     enable = true;
-    image = "ghcr.io/homelabforge/mygarage:3.10.0-rc2";
-    autoStartApp = true;
+    image = "ghcr.io/homelabforge/mygarage:3.11.3";
+    autoStartApp = false;
   };
 }
 
