@@ -1,8 +1,7 @@
 { config, ... }: {
 
-  imports = [ 
+  imports = [
     ../../modules/services/mygarage.nix
-    # ../../modules/services/mygarage-test.nix   # new
     ../../modules/services/mygarage-rc.nix
   ];
 
@@ -15,13 +14,20 @@
     };
     linkConfig.RequiredForOnline = "routable";
   };
-  
+
   users.users.nmurray.extraGroups = [ "docker" ];
 
+  # Stable: everyday data, port 8686
+  myModules.mygarage = {
+    enable = true;
+    image = "ghcr.io/homelabforge/mygarage:3.11.3";
+    autoStartApp = false;   # set true after the dump is loaded
+  };
+
+  # RC: testing, port 8688
   myModules.mygarageRc = {
     enable = true;
     image = "ghcr.io/homelabforge/mygarage:3.11.3";
-    autoStartApp = false;
+    autoStartApp = true;
   };
 }
-
