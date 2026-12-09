@@ -21,7 +21,7 @@
   myModules.mygarage = {
     enable = true;
     image = "ghcr.io/homelabforge/mygarage:3.11.3";
-    autoStartApp = false;   # set true after the dump is loaded
+    autoStartApp = true;
   };
 
   # RC: testing, port 8688
