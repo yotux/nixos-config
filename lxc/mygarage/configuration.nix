@@ -18,8 +18,6 @@
   
   users.users.nmurray.extraGroups = [ "docker" ];
 
-  myModules.mygarage.enable = true;
-  # myModules.mygarageTest.enable = true;        # new
   myModules.mygarageRc = {
     enable = true;
     image = "ghcr.io/homelabforge/mygarage:3.11.3";
