@@ -20,4 +20,5 @@
     enable = true;
     allowedHosts = [ "10.10.40.80:8000" "mcp:8000" ];
   };
+  systemd.services.mcp-grafana.environment.GRAFANA_USAGE_STATS = "disabled";
 }
