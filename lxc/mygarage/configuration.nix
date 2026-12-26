@@ -28,7 +28,7 @@
   # RC: testing, port 8688
   myModules.mygarageRc = {
     enable = true;
-    image = "ghcr.io/homelabforge/mygarage:3.11.3";
+    image = "ghcr.io/homelabforge/mygarage:3.12.1";
     autoStartApp = true;
   };
   myModules.mygarageSync.enable = true;
