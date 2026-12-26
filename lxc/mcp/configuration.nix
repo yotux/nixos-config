@@ -2,6 +2,10 @@
 
   imports = [ ../../modules/services/mcp-grafana.nix ];
 
+  # let Nix set the hostname instead of Proxmox
+  proxmoxLXC.manageHostName = true;
+  networking.hostName = lib.mkForce "mcp";
+
   systemd.network.networks."50-eth0" = {
     matchConfig.Name = "eth0";
     networkConfig = {
