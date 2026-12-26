@@ -204,6 +204,16 @@
           ./lxc/base/configuration.nix
         ];
       };
+      lxc-mcp = nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [
+          sops-nix.nixosModules.sops
+          "${nixpkgs}/nixos/modules/virtualisation/proxmox-lxc.nix"
+          ./lxc/base/configuration.nix
+          ./lxc/mcp/configuration.nix
+          ./modules/services/tailscale.nix
+        ];
+      };
     };
   };
 }
