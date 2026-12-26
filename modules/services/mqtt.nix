@@ -22,6 +22,15 @@ in {
     sops.secrets.shelly_mqtt_password = {
       sopsFile = ../../secrets/mqtt/shelly.yaml;
     };
+    sops.secrets.wican_mqtt_password = {
+      sopsFile = ../../secrets/mqtt/wican.yaml;
+    };
+    sops.secrets.mygarage_mqtt_password = {
+      sopsFile = ../../secrets/mqtt/mygarage.yaml;
+    };
+    sops.secrets.ai_agent_mqtt_password = {
+      sopsFile = ../../secrets/mqtt/ai-agent.yaml;
+    };
 
     services.mosquitto = {
       enable = true;
@@ -51,13 +60,19 @@ in {
               acl = [ "readwrite iot/#" ];
             };
 
-	    # Shelly plug - own topic namespace under iot/
+            # Shelly plug - own topic namespace under iot/
             shelly = {
               passwordFile = config.sops.secrets.shelly_mqtt_password.path;
               acl = [ 
-	        "readwrite iot/shelly/#"
+                "readwrite iot/shelly/#"
                 "readwrite shellies/#"
-	      ];
+              ];
+            };
+
+            # Read-only account for the AI agent
+            ai-agent = {
+              passwordFile = config.sops.secrets.ai_agent_mqtt_password.path;
+              acl = [ "read #" ];
             };
 
             # Personal/admin account - full access, for manual debugging and
@@ -66,6 +81,18 @@ in {
               passwordFile = config.sops.secrets.nmurray_mqtt_password.path;
               acl = [ "readwrite #" ];
             };
+
+            # WiCAN-PRO in the Cruze
+	    wican = {
+              passwordFile = config.sops.secrets.wican_mqtt_password.path;
+              acl = [ "readwrite wican/#" ];
+           };
+
+            # MyGarage LiveLink (publishes battery/poll/reboot commands)
+            mygarage = {
+              passwordFile = config.sops.secrets.mygarage_mqtt_password.path;
+              acl = [ "readwrite wican/#" ];
+           };
           };
           settings.allow_anonymous = true;  # keep for HA/testing for now
         }

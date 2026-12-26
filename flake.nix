@@ -104,6 +104,7 @@
           "${nixpkgs}/nixos/modules/virtualisation/proxmox-lxc.nix"
           ./lxc/base/configuration.nix
           ./lxc/mqtt/configuration.nix
+	  ./modules/services/tailscale.nix
         ];
       };
       lxc-influxdb = nixpkgs.lib.nixosSystem {
