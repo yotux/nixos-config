@@ -21,7 +21,7 @@
   # Stable: everyday data, port 8686
   myModules.mygarage = {
     enable = true;
-    image = "ghcr.io/homelabforge/mygarage:3.11.3";
+    image = "ghcr.io/homelabforge/mygarage:3.12.1";
     autoStartApp = true;
   };
 
