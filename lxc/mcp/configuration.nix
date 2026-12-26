@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ config, lib, ... }: {
 
   imports = [ ../../modules/services/mcp-grafana.nix ];
 
