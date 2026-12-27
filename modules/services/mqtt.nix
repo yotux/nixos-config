@@ -7,6 +7,9 @@ in {
   };
 
   config = mkIf cfg.enable {
+    sops.secrets.telegraf_wican_mqtt_password = {
+      sopsFile = ../../secrets/mqtt/telegraf-wican.yaml;
+    };
     sops.secrets.frigate_mqtt_password = {
       sopsFile = ../../secrets/mqtt/frigate.yaml;
     };
@@ -38,6 +41,10 @@ in {
         {
           port = 1883;
           users = {
+            telegraf-wican = {
+              passwordFile = config.sops.secrets.telegraf_wican_mqtt_password.path;
+              acl = [ "read wican/#" ];
+            };
             # Full admin - Home Assistant core instance
             homeassistant = {
               passwordFile = config.sops.secrets.homeassistant_mqtt_password.path;

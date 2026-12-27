@@ -16,9 +16,19 @@ in {
       key = "iotawatt_token";
     };
 
+    # WiCAN live feed
+    sops.secrets.telegraf_wican_mqtt_password = {
+      sopsFile = ../../secrets/mqtt/telegraf-wican.yaml;
+    };
+    sops.secrets.telegraf_wican_token = {
+      sopsFile = ../../secrets/influxdb/wican.yaml;
+    };
+
     sops.templates."telegraf.env".content = ''
       SHELLY_MQTT_PASSWORD=${config.sops.placeholder.shelly_mqtt_password}
       INFLUX_API_TOKEN=${config.sops.placeholder.telegraf_influx_token}
+      WICAN_MQTT_PASSWORD=${config.sops.placeholder.telegraf_wican_mqtt_password}
+      WICAN_INFLUX_TOKEN=${config.sops.placeholder.telegraf_wican_token}
     '';
 
     services.telegraf = {
@@ -51,6 +61,15 @@ in {
             measurement = "measurement/_/_/_/_";
             tags = "_/device_id/_/channel/_";
           }];
+        }
+        {
+          servers = [ "tcp://10.10.40.50:1883" ];
+          topics = [ "wican/#" ];
+          username = "telegraf-wican";
+          password = "$WICAN_MQTT_PASSWORD";
+          client_id = "telegraf-wican";
+          data_format = "json";
+          name_override = "wican";
         }];
 
         outputs.influxdb_v2 = [{
@@ -58,6 +77,14 @@ in {
           token = "$INFLUX_API_TOKEN";
           organization = "proxmox"; # Ensure this matches your actual InfluxDB org name
           bucket = "iotawatt";
+          namedrop = [ "wican" ];   # keep car data out of iotawatt
+        }
+        {
+          urls = [ "http://10.10.40.40:8086" ];
+          token = "$WICAN_INFLUX_TOKEN";
+          organization = "proxmox";
+          bucket = "wican";
+          namepass = [ "wican" ];   # only car data
         }];
       };
     };
